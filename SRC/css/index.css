@@ -10,16 +10,11 @@
     height: auto;
 
 }
-.borderFlex{
+.card-body {
     display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    border: 1px solid black;
-    height: auto;
-    width: 50px;
-    font-size: 50px;
+    gap: 2rem;
 }
 .center{
     display: flex;
@@ -27,4 +22,9 @@
     align-items: center;
     justify-content: center;
     
+}
+.btn-close {
+    width: auto;
+    height: 2rem;
+    background-size: 1.5rem;
 }
