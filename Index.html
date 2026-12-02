@@ -12,6 +12,32 @@
 
 <body>
     <main class="center">
+        <header id="head" class="row" >
+            <h2>Dice RPG!</h2>
+         <p class="d-inline-flex gap-1">
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNestedParent" aria-expanded="false" aria-controls="collapseNestedParent">
+    Menu
+  </button>
+</p>
+
+<div class="collapse" id="collapseNestedParent">
+  <div class="card card-body">
+
+    <p class="d-inline-flex gap-1 mb-0">
+      <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNestedChild" aria-expanded="false" aria-controls="collapseNestedChild">
+        Configurantion
+      </button>
+    </p>
+
+    <div class="collapse mt-2" id="collapseNestedChild">
+      <div class="card card-body">
+        Configurantion
+      </div>
+    </div>
+    
+  </div>
+</div>
+                </header>
 
         <section id="DicedCard" class="card">
             <!-- Resultados dos dados aparecerão aqui -->
