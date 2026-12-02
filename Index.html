@@ -12,31 +12,49 @@
 
 <body>
     <main class="center">
-        <header id="head" class="row" >
+        <header id="head" class="d-flex align-items-center justify-content-between" >
             <h2>Dice RPG!</h2>
-         <p class="d-inline-flex gap-1">
-  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNestedParent" aria-expanded="false" aria-controls="collapseNestedParent">
-    Menu
-  </button>
-</p>
+            
+              
+<div class="dropdown">
+    <button class="btn btn-primary" type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasWithBothOptions"
+        aria-controls="offcanvasWithBothOptions">
+        Menu
+    </button>
 
-<div class="collapse" id="collapseNestedParent">
-  <div class="card card-body">
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" ria-labelledby="offcanvasWithBothOptionsLabel">
 
-    <p class="d-inline-flex gap-1 mb-0">
-      <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNestedChild" aria-expanded="false" aria-controls="collapseNestedChild">
-        Configurantion
-      </button>
-    </p>
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" 
+            id="offcanvasWithBothOptionsLabel">
+                Menu
+            </h5>
 
-    <div class="collapse mt-2" id="collapseNestedChild">
-      <div class="card card-body">
-        Configurantion
-      </div>
+            <button type="button" class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close">
+            </button>
+        </div>
+
+        <div class="list-group">
+            <button type="button" 
+            class="list-group-item list-group-item-action">
+                Configuration
+            </button>
+            <button type="button" 
+            class="list-group-item list-group-item-action">
+                Theme
+            </button>
+            <button type="button" 
+            class="list-group-item list-group-item-action">
+                History
+            </button>
+        </div>
     </div>
-    
-  </div>
 </div>
+
                 </header>
 
         <section id="DicedCard" class="card">
