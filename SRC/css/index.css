@@ -1,3 +1,12 @@
+#head{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: row;
+    gap: 10px;
+}
+
+
 #dices{
     display: flex;
     flex-direction: row;
@@ -15,13 +24,6 @@
     justify-content: space-between;
     align-items: center;
     gap: 2rem;
-}
-.center{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    
 }
 .btn-close {
     width: auto;

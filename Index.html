@@ -12,6 +12,50 @@
 
 <body>
     <main class="center">
+        <header id="head" class="d-flex align-items-center justify-content-between" >
+            <h2>Dice RPG!</h2>
+            
+              
+<div class="dropdown">
+    <button class="btn btn-primary" type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasWithBothOptions"
+        aria-controls="offcanvasWithBothOptions">
+        Menu
+    </button>
+
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" ria-labelledby="offcanvasWithBothOptionsLabel">
+
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" 
+            id="offcanvasWithBothOptionsLabel">
+                Menu
+            </h5>
+
+            <button type="button" class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close">
+            </button>
+        </div>
+
+        <div class="list-group">
+            <button type="button" 
+            class="list-group-item list-group-item-action">
+                Configuration
+            </button>
+            <button type="button" 
+            class="list-group-item list-group-item-action">
+                Theme
+            </button>
+            <button type="button" 
+            class="list-group-item list-group-item-action">
+                History
+            </button>
+        </div>
+    </div>
+</div>
+
+                </header>
 
         <section id="DicedCard" class="card">
             <!-- Resultados dos dados aparecerão aqui -->
