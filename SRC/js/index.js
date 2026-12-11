@@ -2,7 +2,7 @@ import { modificador, ladosCustom } from "./elements.js";
 import { pool, addToPool, clearPool } from "./pool.js";
 import { rollPool } from "./roll.js";   // confere o nome real do arquivo
 import { renderPool, rollCard, renderHistorico } from "./tela.js";
-import { history, addToHistory } from "./historico.js";
+import { history, addToHistory, clearHistory } from "./history.js";
 
 // Clicar num dado ADICIONA ao grupo, não rola
 [4, 6, 8, 10, 12, 20].forEach((lados) => {
@@ -39,4 +39,10 @@ document.getElementById("addCustom").addEventListener("click", () => {
 
     addToPool(lados);
     renderPool(pool);
+});
+
+// Limpar histórico
+document.getElementById("limparHistorico").addEventListener("click", () => {
+    clearHistory();
+    renderHistorico(history);
 });
