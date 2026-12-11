@@ -1,55 +1,42 @@
-const d4 = document.getElementById("D4");
-const d6 = document.getElementById("D6");
-const d8 = document.getElementById("D8");
-const d10 = document.getElementById("D10");
-const d12 = document.getElementById("D12");
-const d20 = document.getElementById("D20");
+import { modificador, ladosCustom } from "./elements.js";
+import { pool, addToPool, clearPool } from "./pool.js";
+import { rollPool } from "./roll.js";   // confere o nome real do arquivo
+import { renderPool, rollCard, renderHistorico } from "./tela.js";
+import { history, addToHistory } from "./historico.js";
 
-const resul = document.getElementById("resul");
-const DicedCard = document.getElementById("DicedCard");
-
-function rollDices(sides, amout = 1) {
-    const resultado = Math.floor(Math.random() * sides) + 1;
-
-
-
-     rollCard(`1d${sides} = ${resultado}`);
-}
-
-
-function rollCard(resultado) {
-    const rollBox = document.createElement('article');
-    rollBox.setAttribute('class', 'card-body');
-
-    const nome = document.createElement('h2');
-    nome.textContent = resultado;
-
-    const fechar = document.createElement('button');
-    fechar.setAttribute('type', 'button' );
-    fechar.setAttribute('class', 'btn-close' );
-    fechar.setAttribute('id', 'limpar');
-
-    //Coloca o nome/numero no card
-    rollBox.append(nome, fechar);
-
-        // Remove o card anterior
-    DicedCard.replaceChildren();
-
-    // Adiciona o novo card
-    DicedCard.append(rollBox);
-
-        // Adiciona a funcionalidade de fechar 
-        // sem ter que criar um novo card
-        limpar.addEventListener('click', () => {
-    DicedCard.replaceChildren();
+// Clicar num dado ADICIONA ao grupo, não rola
+[4, 6, 8, 10, 12, 20].forEach((lados) => {
+    document.getElementById(`D${lados}`).addEventListener("click", () => {
+        addToPool(lados);   // 1. muda o estado
+        renderPool(pool);   // 2. redesenha a tela
+    });
 });
-}
 
-// Faz com que cada um seja um botão, o que tá em dentro do ()
-// São os sides.
-d4.addEventListener("click", () => rollDices(4));
-d6.addEventListener("click", () => rollDices(6));
-d8.addEventListener("click", () => rollDices(8));
-d10.addEventListener("click", () => rollDices(10));
-d12.addEventListener("click", () => rollDices(12));
-d20.addEventListener("click", () => rollDices(20));
+// Botão Rolar
+document.getElementById("rolar").addEventListener("click", () => {
+    if (pool.length === 0) return;
+
+    const mod = parseInt(modificador.value) || 0;
+    const texto = rollPool(pool, mod);   // calcula
+    rollCard(texto);                     // mostra o card
+
+    addToHistory(texto);                 // guarda no estado
+    renderHistorico(history);            // redesenha a lista
+});
+
+// Botão Limpar
+document.getElementById("limparPool").addEventListener("click", () => {
+    clearPool();
+    renderPool(pool);
+});
+
+// Dado customizado
+document.getElementById("addCustom").addEventListener("click", () => {
+    const lados = parseInt(ladosCustom.value);
+
+    // Valida: precisa ser um número entre 2 e 1000
+    if (!lados || lados < 2 || lados > 1000) return;
+
+    addToPool(lados);
+    renderPool(pool);
+});
