@@ -1,4 +1,4 @@
-import { DicedCard, poolTexto, historicoLista } from "./elements.js";
+import { rollModal, rollFormula, rollDetail, rollTotal, poolTexto, historicoLista } from "./elements.js";
 
 export function renderPool(pool) {
     poolTexto.textContent = pool.length
@@ -7,24 +7,16 @@ export function renderPool(pool) {
 }
 
 // Cria o card com o resultado
-export function rollCard(resultado) {
-    const rollBox = document.createElement("article");
-    rollBox.setAttribute("class", "card-body");
+const modal = new bootstrap.Modal(rollModal);
 
-    const nome = document.createElement("h2");
-    nome.textContent = resultado;
+export function rollCard({ formula, detalhe, total }) {
+    rollFormula.textContent = formula;
+    rollDetail.textContent = detalhe;
+    rollDetail.hidden = !detalhe;   // esconde se for 1 dado sem modificador
+    rollTotal.textContent = total;
 
-    const fechar = document.createElement("button");
-    fechar.setAttribute("type", "button");
-    fechar.setAttribute("class", "btn-close");
-    fechar.addEventListener("click", () => DicedCard.replaceChildren());
-
-    rollBox.append(nome, fechar);
-
-    // Substitui o card anterior pelo novo
-    DicedCard.replaceChildren(rollBox);
+    modal.show();
 }
-
 // Desenha a lista do histórico
 export function renderHistorico(historico) {
     const itens = historico.map((texto) => {

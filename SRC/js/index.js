@@ -12,16 +12,15 @@ import { history, addToHistory, clearHistory } from "./history.js";
     });
 });
 
-// Botão Rolar
 document.getElementById("rolar").addEventListener("click", () => {
     if (pool.length === 0) return;
 
     const mod = parseInt(modificador.value) || 0;
-    const texto = rollPool(pool, mod);   // calcula
-    rollCard(texto);                     // mostra o card
+    const resultado = rollPool(pool, mod);   // agora é um objeto
+    rollCard(resultado);
 
-    addToHistory(texto);                 // guarda no estado
-    renderHistorico(history);            // redesenha a lista
+    addToHistory(resultado.texto);           // o histórico guarda só o texto
+    renderHistorico(history);
 });
 
 // Botão Limpar
@@ -45,4 +44,22 @@ document.getElementById("addCustom").addEventListener("click", () => {
 document.getElementById("limparHistorico").addEventListener("click", () => {
     clearHistory();
     renderHistorico(history);
+});
+
+const temaBtn = document.getElementById("temaBtn");
+const html = document.documentElement;
+
+function aplicarTema(tema) {
+    html.setAttribute("data-bs-theme", tema);
+    localStorage.setItem("tema", tema);
+    temaBtn.textContent = tema === "dark" ? "Theme: Dark" : "Theme: Light";
+}
+
+// Aplica o tema salvo ao carregar
+aplicarTema(localStorage.getItem("tema") || "light");
+
+// Alterna ao clicar
+temaBtn.addEventListener("click", () => {
+    const atual = html.getAttribute("data-bs-theme");
+    aplicarTema(atual === "dark" ? "light" : "dark");
 });

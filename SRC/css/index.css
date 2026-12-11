@@ -1,32 +1,29 @@
 
 
-#head{
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    flex-direction: row;
-    gap: 10px;
+.roll-result .btn-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
 }
 
-
-#dices{
-    display: flex;
-    flex-direction: row;
-    position: fixed;
-    bottom: 0;
-    gap: 20px;
-    justify-content: space-between ;
-    border: 1px solid darkblue;
-    width: 100%;
-    height: auto;
-
+.roll-formula {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
 }
-.card-body {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
+
+.roll-detail {
+    margin: 0;
+    font-size: 1.1rem;
+    opacity: 0.6;
 }
+
+.roll-total {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
 .btn-close {
     width: auto;
     height: 2rem;
