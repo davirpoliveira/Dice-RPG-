@@ -1,0 +1,31 @@
+
+
+.roll-result .btn-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+}
+
+.roll-formula {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.roll-detail {
+    margin: 0;
+    font-size: 1.1rem;
+    opacity: 0.6;
+}
+
+.roll-total {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.btn-close {
+    width: auto;
+    height: 2rem;
+    background-size: 1.5rem;
+}
