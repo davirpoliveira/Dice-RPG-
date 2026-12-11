@@ -63,3 +63,7 @@ temaBtn.addEventListener("click", () => {
     const atual = html.getAttribute("data-bs-theme");
     aplicarTema(atual === "dark" ? "light" : "dark");
 });
+
+document.getElementById("rollModal").addEventListener("hide.bs.modal", () => {
+    document.activeElement?.blur();
+});
