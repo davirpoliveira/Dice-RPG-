@@ -1,3 +1,5 @@
+Index
+ · CSS
 /* Tema claro: botões azuis viram laranja */
 [data-bs-theme="light"] .btn-outline-primary {
     --bs-btn-color: #e58e26;
@@ -10,7 +12,7 @@
     --bs-btn-active-border-color: #c9771a;
     --bs-btn-focus-shadow-rgb: 229, 142, 38;
 }
-
+ 
 [data-bs-theme="light"] .btn-primary {
     --bs-btn-color: #212529;
     --bs-btn-bg: #e58e26;
@@ -23,3 +25,53 @@
     --bs-btn-active-border-color: #c9771a;
     --bs-btn-focus-shadow-rgb: 229, 142, 38;
 }
+ 
+/* Botões de dado sobem um pouco ao passar o mouse */
+#dices .btn-outline-primary {
+    transition: transform 0.15s;
+}
+ 
+#dices .btn-outline-primary:hover {
+    transform: translateY(-3px);
+}
+ 
+/* Botão de fechar maior (modal e menu lateral) */
+.btn-close {
+    width: auto;
+    height: 2rem;
+    background-size: 1.5rem;
+}
+ 
+/* Resultado destacado: azul quando todos saem 1, verde quando todos saem o máximo */
+#rollTotal.total-min {
+    color: #0d6efd;
+}
+ 
+#rollTotal.total-max {
+    color: #198754;
+}
+ 
+/* Tremor do card quando todos os dados saem 1 */
+@keyframes tremer {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-10px); }
+    40%      { transform: translateX(10px); }
+    60%      { transform: translateX(-8px); }
+    80%      { transform: translateX(6px); }
+}
+ 
+.tremer {
+    animation: tremer 0.5s 0.25s;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    .tremer {
+        animation: none;
+    }
+}
+ 
+/* Logo no tema escuro: brilho leve pra o "!" azul-marinho aparecer */
+[data-bs-theme="dark"] #logo {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+ 
