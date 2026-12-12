@@ -1,10 +1,12 @@
+// Conecta tudo: liga os botões da tela às funções do projeto.
+
 import { modificador, ladosCustom } from "./elements.js";
 import { pool, addToPool, clearPool } from "./pool.js";
-import { rollPool } from "./roll.js";   // confere o nome real do arquivo
+import { rollPool } from "./roll.js";
 import { renderPool, rollCard, renderHistorico } from "./tela.js";
 import { history, addToHistory, clearHistory } from "./history.js";
 
-// Clicar num dado ADICIONA ao grupo, não rola
+// Clicar num dado ADICIONA ao pool, não rola
 [4, 6, 8, 10, 12, 20].forEach((lados) => {
     document.getElementById(`D${lados}`).addEventListener("click", () => {
         addToPool(lados);   // 1. muda o estado
@@ -12,18 +14,19 @@ import { history, addToHistory, clearHistory } from "./history.js";
     });
 });
 
+// Rolar: rola o pool com o modificador, mostra o resultado e salva no histórico
 document.getElementById("rolar").addEventListener("click", () => {
     if (pool.length === 0) return;
 
     const mod = parseInt(modificador.value) || 0;
-    const resultado = rollPool(pool, mod);   // agora é um objeto
+    const resultado = rollPool(pool, mod);
     rollCard(resultado);
 
-    addToHistory(resultado.texto);           // o histórico guarda só o texto
+    addToHistory(resultado.texto);   // o histórico guarda só o texto
     renderHistorico(history);
 });
 
-// Botão Limpar
+// Limpar: esvazia o pool
 document.getElementById("limparPool").addEventListener("click", () => {
     clearPool();
     renderPool(pool);
@@ -46,6 +49,7 @@ document.getElementById("limparHistorico").addEventListener("click", () => {
     renderHistorico(history);
 });
 
+// Tema claro/escuro
 const temaBtn = document.getElementById("temaBtn");
 const html = document.documentElement;
 
@@ -55,15 +59,17 @@ function aplicarTema(tema) {
     temaBtn.textContent = tema === "dark" ? "Theme: Dark" : "Theme: Light";
 }
 
-// Aplica o tema salvo ao carregar
+// O script do <head> já aplica o tema antes da página aparecer (evita piscar).
+// Aqui só atualiza o texto do botão e garante que tudo está sincronizado.
 aplicarTema(localStorage.getItem("tema") || "light");
 
-// Alterna ao clicar
 temaBtn.addEventListener("click", () => {
     const atual = html.getAttribute("data-bs-theme");
     aplicarTema(atual === "dark" ? "light" : "dark");
 });
 
+// Tira o foco do botão antes de o modal fechar (evita aviso de aria-hidden)
 document.getElementById("rollModal").addEventListener("hide.bs.modal", () => {
     document.activeElement?.blur();
 });
+

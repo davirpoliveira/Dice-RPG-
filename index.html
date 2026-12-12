@@ -21,10 +21,11 @@
 
 <body class="d-flex flex-column vh-100">
 
+                <!-- ======= Header ========-->
     <header id="head" class="container-fluid border-bottom py-1">
         <div class="row align-items-center">
             <div class="col">
-                <h2 class="mb-0">Dice RPG!</h2>
+                <h1 class="h2 mb-0">Dice RPG!</h1>
             </div>
             <div class="col-auto">
                 <button class="btn btn-primary" type="button"
@@ -37,20 +38,40 @@
         </div>
     </header>
 
-    <main class="flex-grow-1 overflow-auto">
-    </main>
+        <!--======= Main/Funcionalidades ==========-->
 
+
+    <main class="flex-grow-1 overflow-auto container-fluid py-2">
+        <h2>Funcionalidades</h2>
+        <ul>
+            <li>Menu - Troca de temas (entre branco e preto) e historico de dados</li>
+            <li>Roll Dices - clique em quais quer e
+                 role quando quiser</li>
+            <li>Amount e Modifier - Aumenta quantos 
+                dados por clique e quantos pontos adicionais você quer no dado</li>
+        </ul>
+   </main>
+
+        <!--===== Footer/Dices =======-->
+        <!--== PoolDices ==-->
+
+
+   <footer>
     <section id="pool" class="container-fluid border-top py-2">
         <div class="row align-items-center g-2">
             <div class="col">
                 <p id="poolTexto" class="mb-0">Nenhum dado selecionado</p>
             </div>
-            <div class="col-auto">
+            <div class="col-auto d-flex gap-2">
                 <button type="button" id="rolar" class="btn btn-outline-success">Rolar</button>
-                <button type="button" id="limparPool" class="btn btn-outline-danger btn-sm ms-2">Limpar</button>
+                <button type="button" id="limparPool" class="btn btn-outline-danger">Limpar</button>
             </div>
         </div>
     </section>
+
+
+        <!-- Dices and Dices -->
+
 
     <section class="container-fluid border-top py-2">
         <div id="dices" class="row g-2 align-items-end">
@@ -80,6 +101,7 @@
                 <button type="button" id="D20" class="btn btn-outline-primary w-100">d20</button>
             </div>
 
+            <!--Amount and Modifiers-->
             <div class="col-6 col-sm-3 col-lg-2">
                 <label for="quantidade" class="form-label mb-0 small">Amount</label>
                 <input type="number" id="quantidade" class="form-control" value="1" min="1" max="100">
@@ -100,7 +122,9 @@
 
         </div>
     </section>
+    </footer>
 
+        <!-- Modal/Aside -->
     <aside class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1"
         id="menuLateral" aria-labelledby="menuLateralLabel">
 
