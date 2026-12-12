@@ -23,25 +23,15 @@ Tema claro e escuro: a escolha fica salva no navegador.
 Layout responsivo: funciona em celular, tablet e computador.
 
 Tecnologias
+
 HTML5
+
 CSS3
+
 JavaScript (módulos ES)
+
 Bootstrap 5
 
-Estrutura do projeto
-Dice-RPG/
-├── index.html
-└── src/
-    ├── assets/        imagens (logo e ícone)
-    ├── css/
-    │   └── index.css  estilos próprios
-    └── js/
-        ├── index.js     conecta os botões às funções
-        ├── elements.js  elementos do HTML
-        ├── pool.js      grupo de dados escolhidos
-        ├── roll.js      lógica da rolagem
-        ├── tela.js      exibição do pool, do resultado e do histórico
-        └── history.js   histórico das rolagens
         
 Como rodar localmente
 
