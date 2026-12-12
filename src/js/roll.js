@@ -19,14 +19,13 @@ export function rollPool(pool, mod) {
         }
         return { amount, sides, result };
     });
-    // Destaque: "min" se saiu 1, "max" se saiu o máximo do dado.
-    // Se saiu os dois na mesma rolagem, não destaca nada.
-    const temMin = grupos.some((g) => g.result.includes(1));
-    const temMax = grupos.some((g) => g.result.includes(g.sides));
+    // Destaque: "min" se TODOS os dados saíram 1, "max" se TODOS saíram o máximo
+    const todosMin = grupos.every((g) => g.result.every((r) => r === 1));
+    const todosMax = grupos.every((g) => g.result.every((r) => r === g.sides));
 
     let destaque = "";
-    if (temMax && !temMin) destaque = "max";
-    if (temMin && !temMax) destaque = "min";
+    if (todosMax) destaque = "max";
+    else if (todosMin) destaque = "min";
 
     // Soma todos os dados de todos os grupos e adiciona o modificador
     const soma = grupos

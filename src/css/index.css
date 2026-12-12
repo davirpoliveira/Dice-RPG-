@@ -1,55 +1,25 @@
-/* Paleta baseada no logo */
-:root {
-    --cor-amarelo: #f6b93b;
-    --cor-laranja: #e58e26;
-    --cor-azul: #4a90c8;
-    --cor-vermelho: #d62839;
-}
-
-/* Botões de dado: azul do logo, sobem um pouco ao passar o mouse */
-#dices .btn-outline-primary {
-    --bs-btn-color: var(--cor-azul);
-    --bs-btn-border-color: var(--cor-azul);
+/* Tema claro: botões azuis viram laranja */
+[data-bs-theme="light"] .btn-outline-primary {
+    --bs-btn-color: #e58e26;
+    --bs-btn-border-color: #e58e26;
     --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: var(--cor-azul);
-    --bs-btn-hover-border-color: var(--cor-azul);
+    --bs-btn-hover-bg: #e58e26;
+    --bs-btn-hover-border-color: #e58e26;
     --bs-btn-active-color: #fff;
-    --bs-btn-active-bg: var(--cor-laranja);
-    --bs-btn-active-border-color: var(--cor-laranja);
-    transition: transform 0.15s;
+    --bs-btn-active-bg: #c9771a;
+    --bs-btn-active-border-color: #c9771a;
+    --bs-btn-focus-shadow-rgb: 229, 142, 38;
 }
 
-#dices .btn-outline-primary:hover {
-    transform: translateY(-3px);
+[data-bs-theme="light"] .btn-primary {
+    --bs-btn-color: #212529;
+    --bs-btn-bg: #e58e26;
+    --bs-btn-border-color: #e58e26;
+    --bs-btn-hover-color: #212529;
+    --bs-btn-hover-bg: #c9771a;
+    --bs-btn-hover-border-color: #c9771a;
+    --bs-btn-active-color: #212529;
+    --bs-btn-active-bg: #c9771a;
+    --bs-btn-active-border-color: #c9771a;
+    --bs-btn-focus-shadow-rgb: 229, 142, 38;
 }
-
-
-
-/* Botão de fechar maior (modal e menu lateral) */
-.btn-close {
-    width: auto;
-    height: 2rem;
-    background-size: 1.5rem;
-}
-
-/* Resultado destacado: azul quando sai 1, verde quando sai o máximo */
-#rollTotal.total-min { color: #0d6efd; }
-#rollTotal.total-max { color: #198754; }
-
-/* Tremor do card quando sai 1 */
-@keyframes tremer {
-    0%, 100% { transform: translateX(0); }
-    20%      { transform: translateX(-10px); }
-    40%      { transform: translateX(10px); }
-    60%      { transform: translateX(-8px); }
-    80%      { transform: translateX(6px); }
-}
-
-.tremer {
-    animation: tremer 0.5s 0.25s;   /* começa depois da abertura do modal */
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tremer { animation: none; }
-}
-
