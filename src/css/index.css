@@ -78,3 +78,25 @@ body {
     filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
 }
  
+/* Telas grandes: tudo cresce junto com a largura */
+html {
+    font-size: clamp(16px, 1.1vw, 32px);
+}
+
+/* Libera o limite de largura do container pra acompanhar o tamanho */
+.container-xxl {
+    max-width: none;
+}
+
+/* Itens que o Bootstrap mede em pixels: passam a escalar também */
+#logo {
+    height: 4rem;
+}
+
+.modal {
+    --bs-modal-width: 31.25rem;
+}
+
+.offcanvas {
+    --bs-offcanvas-width: 25rem;
+}
