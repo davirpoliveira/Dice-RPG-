@@ -1,3 +1,8 @@
+body {
+    height: 100vh;    /* navegadores antigos */
+    height: 100dvh;   /* celular: respeita a barra do navegador */
+}
+
 /* Tema claro: botões azuis viram laranja */
 [data-bs-theme="light"] .btn-outline-primary {
     --bs-btn-color: #e58e26;
