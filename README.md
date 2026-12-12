@@ -5,13 +5,21 @@ Site simples para rolar dados de RPG, com histórico das rolagens e troca de tem
 Site no ar: https://davirpoliveira.github.io/Dice-RPG/
 
 Funcionalidades
+
 Rolagem de dados: clique nos dados que quiser (d4, d6, d8, d10, d12 e d20) para montá-los no grupo e role quando estiver pronto.
+
 Amount: define quantos dados são adicionados a cada clique.
+
 Modifier: soma ou subtrai pontos do resultado final.
+
 Dado customizado: adicione um dado com qualquer número de lados (de 2 a 1000).
+
 Resultado em destaque: o resultado aparece num card, com a fórmula e o detalhe de cada dado. Se todos os dados saírem 1, o card treme e o total fica azul. Se todos saírem o valor máximo, o total fica verde.
+
 Histórico: as últimas 10 rolagens ficam guardadas no menu lateral.
+
 Tema claro e escuro: a escolha fica salva no navegador.
+
 Layout responsivo: funciona em celular, tablet e computador.
 
 Tecnologias
