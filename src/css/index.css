@@ -38,11 +38,19 @@ body {
     transform: translateY(-3px);
 }
  
-/* Botão de fechar maior (modal e menu lateral) */
-.btn-close {
-    width: auto;
-    height: 2rem;
+/* Botão de fechar: quadrado, maior, e sem anel depois do clique */
+.btn-close,
+.modal-header .btn-close,
+.offcanvas-header .btn-close {
+    box-sizing: border-box;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
     background-size: 1.5rem;
+}
+
+.btn-close:focus:not(:focus-visible) {
+    box-shadow: none;
 }
  
 /* Resultado destacado: azul quando todos saem 1, verde quando todos saem o máximo */
